@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Financial Goals Tracker</title>
+  <link rel="stylesheet" href="css.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="goals-header">
+  🏦 NeoBank AI – Financial Goals
+</header>
+
+<main class="goals-container">
+  <a href="index.html" class="back-button">← Back to Dashboard</a>
+
+  <h1>🎯 Track Your Savings Goals</h1>
+  <!-- ...rest of goal inputs and progress... -->
+</main>
+
+  <div class="goals-container">
+    <h1>Financial Goals Tracker</h1>
+    
+    <div class="goal-inputs">
+      <label>Total Goal (₹ per Year): <input type="number" id="totalGoal" /></label>
+      <label>Saved So Far (₹): <input type="number" id="savedAmount" /></label>
+      <button onclick="updateProgress()">Update</button>
+    </div>
+
+    <h2>📊 Savings Goal Progress</h2>
+    <canvas id="savingsChart" height="200"></canvas>
+
+
+    <div class="goal-section">
+      <h2>Progress Overview</h2>
+      <div class="progress-group">
+        <label>Yearly Goal</label>
+        <div class="progress"><div class="bar" id="yearBar"></div></div>
+        <span id="yearText"></span>
+      </div>
+
+      <div class="progress-group">
+        <label>Monthly Goal</label>
+        <div class="progress"><div class="bar" id="monthBar"></div></div>
+        <span id="monthText"></span>
+      </div>
+
+      <div class="progress-group">
+        <label>Weekly Goal</label>
+        <div class="progress"><div class="bar" id="weekBar"></div></div>
+        <span id="weekText"></span>
+      </div>
+
+      <div class="progress-group">
+        <label>Daily Goal</label>
+        <div class="progress"><div class="bar" id="dayBar"></div></div>
+        <span id="dayText"></span>
+      </div>
+    </div>
+  </div>
+
+  
+
+
+  <script src="script.js"></script>
+  <script>
+  const ctx = document.getElementById('savingsChart').getContext('2d');
+
+  const savingsChart = new Chart(ctx, {
+    type: 'bar', // You can change to 'line' if preferred
+    data: {
+      labels: ['Week 1', 'Week 2', 'Week 3', 'Week 4'],
+      datasets: [{
+        label: 'Amount Saved',
+        data: [500, 800, 1200, 1600], // Example values
+        backgroundColor: 'rgba(255, 221, 174, 0.6)',
+        borderColor: 'rgba(255, 221, 174, 1)',
+        borderWidth: 2,
+        borderRadius: 6
+      }]
+    },
+    options: {
+      scales: {
+        y: {
+          beginAtZero: true,
+          ticks: {
+            font: {
+              size: 12
+            },
+            color: '#475569'
+          }
+        },
+        x: {
+          ticks: {
+            font: {
+              size: 12
+            },
+            color: '#475569'
+          }
+        }
+      },
+      plugins: {
+        legend: {
+          labels: {
+            font: {
+              size: 14
+            },
+            color: '#1e293b'
+          }
+        }
+      },
+      responsive: true,
+      maintainAspectRatio: false
+    }
+  });
+</script>
+
+</body>
+</html>
